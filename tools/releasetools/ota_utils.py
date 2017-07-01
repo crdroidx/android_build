@@ -45,6 +45,22 @@ OPTIONS.boot_variable_file = None
 
 METADATA_NAME = 'META-INF/com/android/metadata'
 METADATA_PROTO_NAME = 'META-INF/com/android/metadata.pb'
+BANNER_NAME = 'META-INF/com/crdroid/banner.txt'
+BANNER = (
+    r"                                         ",
+    r"            _____            _     _     ",
+    r"           |  __ \          (_)   | |    ",
+    r"   ___ _ __| |  | |_ __ ___  _  __| |    ",
+    r"  / __| '__| |  | | '__/ _ \| |/ _` |    ",
+    r" | (__| |  | |__| | | | (_) | | (_| |    ",
+    r"  \___|_|  |_____/|_|_ \___/|_|\__,_|  _ ",
+    r"     /\             | |         (_)   | |",
+    r"    /  \   _ __   __| |_ __ ___  _  __| |",
+    r"   / /\ \ | '_ \ / _` | '__/ _ \| |/ _` |",
+    r"  / ____ \| | | | (_| | | | (_) | | (_| |",
+    r" /_/    \_\_| |_|\__,_|_|  \___/|_|\__,_|",
+    r"                                         ",
+)
 UNZIP_PATTERN = ['IMAGES/*', 'INSTALL/*', 'META/*', 'OTA/*',
                  'RADIO/*', '*/build.prop', '*/default.prop', '*/build.default', "*/etc/vintf/*"]
 SECURITY_PATCH_LEVEL_PROP_NAME = "ro.build.version.security_patch"
@@ -258,6 +274,23 @@ def UpdateDeviceState(device_state, build_info, boot_variable_values,
         'ro.build.version.security_patch')
     # Use the actual post-timestamp, even for a downgrade case.
     device_state.timestamp = int(build_info.GetBuildProp('ro.build.date.utc'))
+
+
+def GetBannerLines(target_info):
+  separator = "*" * 47
+  return [
+      *BANNER,
+      separator,
+      " ROM version      : %s" % target_info.GetBuildProp("ro.crdroid.build.version"),
+      " Android version  : %s" % target_info.GetBuildProp("ro.build.version.release"),
+      " Security patch   : %s" % target_info.GetBuildProp(SECURITY_PATCH_LEVEL_PROP_NAME),
+      " Build date       : %s" % target_info.GetBuildProp("ro.build.date"),
+      separator,
+      " Device           : %s" % target_info.GetBuildProp("ro.product.name"),
+      " Manufacturer     : %s" % target_info.GetBuildProp("ro.product.manufacturer"),
+      separator,
+      BANNER[0],
+  ]
 
 
 def GetPackageMetadata(target_info, source_info=None):

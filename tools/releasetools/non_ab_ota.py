@@ -22,7 +22,7 @@ import edify_generator
 import verity_utils
 from check_target_files_vintf import CheckVintfIfTrebleEnabled, HasPartition
 from common import OPTIONS
-from ota_utils import UNZIP_PATTERN, FinalizeMetadata, GetPackageMetadata, PropertyFiles
+from ota_utils import UNZIP_PATTERN, FinalizeMetadata, GetBannerLines, GetPackageMetadata, PropertyFiles
 import subprocess
 
 logger = logging.getLogger(__name__)
@@ -213,6 +213,10 @@ else if get_stage("%(bcb_dev)s") == "3/3" then
 
   # Dump fingerprints
   script.Print("Target: {}".format(target_info.fingerprint))
+
+  # Build info
+  for line in GetBannerLines(target_info):
+    script.Print(line)
 
   device_specific.FullOTA_InstallBegin()
 

@@ -1200,6 +1200,9 @@ def GenerateAbOtaPackage(target_file, output_file, source_file=None):
     common.ZipWriteStr(output_zip, "apex_info.pb", ota_apex_info,
                        compress_type=zipfile.ZIP_STORED)
 
+  common.ZipWriteStr(output_zip, ota_utils.BANNER_NAME,
+                     "\n".join(ota_utils.GetBannerLines(target_info)) + "\n")
+
   # We haven't written the metadata entry yet, which will be handled in
   # FinalizeMetadata().
   common.ZipClose(output_zip)
