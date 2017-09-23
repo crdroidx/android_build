@@ -4002,6 +4002,19 @@ $(call declare-license-deps,$(SYSTEM_LINKER_CONFIG),$(INTERNAL_SYSTEMIMAGE_FILES
 FULL_SYSTEMIMAGE_DEPS += $(SYSTEM_LINKER_CONFIG)
 ALL_DEFAULT_INSTALLED_MODULES += $(SYSTEM_LINKER_CONFIG)
 
+# Install changelog
+SYSTEM_CHANGELOG := $(TARGET_OUT)/etc/Changelog.txt
+$(SYSTEM_CHANGELOG): $(INTERNAL_SYSTEMIMAGE_FILES) vendor/lineage/build/tools/changelog.sh
+	@echo Generating changelog: $@
+	@mkdir -p $(dir $@)
+	@rm -f $@
+	$(hide) ./vendor/lineage/build/tools/changelog.sh $(TARGET_DEVICE)
+
+$(call declare-1p-target,$(SYSTEM_CHANGELOG),)
+
+FULL_SYSTEMIMAGE_DEPS += $(SYSTEM_CHANGELOG)
+ALL_DEFAULT_INSTALLED_MODULES += $(SYSTEM_CHANGELOG)
+
 ifeq ($(USE_BUILD_TIME_DEXOPT),true)
   modules_in_oat := $(filter %/app/%/oat/% %/priv-app/%/oat/%,$(ALL_DEFAULT_INSTALLED_MODULES))
   ifneq ($(modules_in_oat),)
